@@ -1,153 +1,77 @@
-# 📊 Global Layoffs Data Analysis | SQL + Power BI
+# Global Layoffs Data Analysis | SQL + Power BI
 
-## 📌 Project Overview
-
-This project analyzes global layoffs data to identify trends across companies, industries, countries, and time periods.
-
-The objective is to clean raw, unstructured data, perform exploratory data analysis (EDA), and build an interactive Power BI dashboard to extract meaningful business insights related to workforce reductions driven by economic conditions, restructuring, and market changes.
-
-The project demonstrates an end-to-end data analytics workflow including SQL data cleaning, transformation, exploratory analysis, and dashboard development to support data-driven decision-making.
+An end-to-end data analytics project examining global workforce reductions (2020–2023) across companies, industries, and countries. Built using **MySQL** for data cleaning and exploratory analysis, paired with an interactive two-page **Power BI** dashboard for business reporting.
 
 ---
 
-## 🎯 Problem Statement
+## Project Overview
 
-Global companies have experienced large-scale layoffs due to economic uncertainty, market slowdown, and organizational restructuring.
+Global companies experienced widespread workforce reductions driven by post-pandemic restructuring, macroeconomic slowdowns, and shifting market conditions. This project transforms raw layoff records into a clean analytical dataset, uncovers key trends through SQL queries, and presents actionable visuals in Power BI.
 
-This project aims to analyze layoffs data to answer key business questions such as:
-
-* Which companies and industries were most impacted by layoffs?
-* How did layoffs trend over time globally?
-* Which countries experienced the highest workforce reductions?
-* What patterns exist among companies that underwent complete layoffs?
-
----
-
-## 🛠️ Tools & Technologies
-
-* MySQL
-* SQL (Data Cleaning & Analysis)
-* Power BI
-* MySQL Workbench
-* GitHub
+### Key Findings
+* **Overall Scale:** **383,159** (~**384K**) total layoffs analyzed across **~2,000** companies and **51** countries.
+* **Peak Monthly Surge:** **January 2023** recorded the highest single-month layoffs at **84,714**, marking the peak of the tech and corporate slowdown.
+* **Geographic Concentration:** The **United States** led all countries with **256,559** layoffs, driven heavily by major technology and consumer enterprises.
+* **Top Industry & Company:** The **Consumer** sector experienced the highest total layoffs (**45,182**), while **Amazon** recorded the largest company-level reductions (**18,150** employees).
+* **Complete Shutdowns:** **115–116** companies underwent **100%** workforce layoffs, reflecting full business closures.
 
 ---
 
-## 🧹 Data Cleaning Approach
+## Repository Structure
 
-To ensure accurate and reliable analysis, the following data cleaning steps were performed:
-
-* Created a staging table to preserve the original dataset
-* Removed duplicate records to prevent incorrect aggregations
-* Standardized company names for consistent grouping
-* Standardized industry and country values to ensure uniformity
-* Handled missing values in industry fields using available contextual data
-* Converted date column from text format to proper DATE datatype
-* Removed records with no valid layoff information
-
----
-
-## 📊 Exploratory Data Analysis (EDA)
-
-The cleaned dataset was analyzed to uncover key patterns and trends:
-
-* Identified the highest layoff events recorded in the dataset
-* Analyzed companies that laid off 100% of their workforce
-* Ranked top companies by total layoffs
-* Evaluated industries most affected by workforce reductions
-* Examined countries with the highest layoff counts
-* Analyzed layoffs trends over time (yearly and monthly)
-* Identified top companies affected each year
-* Calculated rolling total layoffs using window functions to understand trend progression
+```text
+global-layoffs-sql-powerbi/
+├── Data/
+│   ├── Raw/
+│   │   └── layoffs.csv
+│   └── Processed/
+│       └── layoffs_cleaned.csv
+├── SQL/
+│   ├── 01_data_cleaning.sql
+│   └── 02_eda_queries.sql
+├── PowerBI/
+│   ├── Global_Layoffs_Analysis_PowerBI.pbix
+│   └── Dashboard_Screenshots/
+│       ├── page1_executive_overview.png
+│       └── page2_regional_funding.png
+└── README.md
+```
 
 ---
 
-## 📈 Interactive Dashboard
+## Dashboard Preview
 
-An interactive two-page Power BI dashboard was developed to visualize the analysis.
+### Page 1 – Global Layoff Overview (2020–2023)
+![Global Layoff Overview](PowerBI/Dashboard_Screenshots/page1_executive_overview.png)
 
-### Dashboard Highlights
-
-**Page 1 – Executive Overview**
-
-* KPI Cards (Total Layoffs, Companies, Countries, Companies with 100% Layoffs)
-* Monthly Layoff Trend
-* Top Companies by Layoffs
-* Layoffs by Industry
-* Interactive Year and Country slicers
-
-**Page 2 – Regional & Funding Analysis**
-
-* Top Countries by Total Funds Raised
-* Top Industries by Total Funds Raised
-* Global Layoff Distribution Map
+### Page 2 – Regional & Funding Analysis
+![Regional and Funding Analysis](PowerBI/Dashboard_Screenshots/page2_regional_funding.png)
 
 ---
 
-## 📈 Key Insights
+## Workflow & Methodology
 
-* Total layoffs analyzed: **383,159**, indicating large-scale global workforce reductions across industries.
-* Highest monthly layoffs: **84,714 (January 2023)**, showing peak impact during the economic slowdown.
-* United States recorded the highest layoffs (**256,559**), indicating strong concentration in major corporate and technology sectors.
-* Consumer industry recorded the highest layoffs (**45,182**), highlighting the impact on consumer-focused businesses.
-* Amazon recorded the highest layoffs among companies (**18,150 employees**), contributing significantly to workforce reductions in the Consumer & Retail industry.
-* **116 companies** experienced complete workforce layoffs (100%), indicating shutdowns or full business closures.
+### 1. Data Cleaning (`SQL/01_data_cleaning.sql`)
+* Created staging tables (`layoffs_staging`, `layoffs_staging2`) to keep the raw source data intact.
+* Removed duplicate records using `ROW_NUMBER()` partitioned across all key attributes.
+* Standardized company names (`TRIM`) and unified inconsistent industry labels (e.g., grouping `Crypto Currency` and `CryptoCurrency` under `Crypto`).
+* Populated missing industry fields via self-joins on matching company records.
+* Converted text dates into SQL `DATE` format (`STR_TO_DATE`) and removed records missing both `total_laid_off` and `percentage_laid_off`.
 
----
+### 2. Exploratory Data Analysis (`SQL/02_eda_queries.sql`)
+* Evaluated peak single-event layoffs and identified companies with **100%** workforce reductions.
+* Ranked top companies, industries, and countries by cumulative layoffs.
+* Analyzed yearly and monthly layoff trajectories, yearly top-5 company rankings (`DENSE_RANK()`), and cumulative monthly rolling totals using window functions.
 
-## 🧠 SQL Concepts Used
-
-* Data Cleaning: UPDATE, DELETE, ALTER TABLE
-* Data Exploration: SELECT, WHERE, GROUP BY, ORDER BY
-* Conditional Logic: CASE WHEN
-* Aggregations: SUM, COUNT, MAX
-* Common Table Expressions (CTEs)
-* Window Functions (DENSE_RANK, Rolling Totals)
+### 3. Interactive Power BI Dashboard (`PowerBI/`)
+* **Page 1 – Executive Overview:** KPI summary cards, Monthly Layoff Trend line chart, Top 10 Companies bar chart, Industry Share breakdown, and interactive Year/Country slicers.
+* **Page 2 – Regional & Funding Analysis:** Top Countries by Total Funds Raised, Top Industries by Total Funds Raised, and a Global Layoff Distribution Map with cross-filtering.
 
 ---
 
-## 📊 Power BI Features Used
-
-* KPI Cards
-* Line Charts
-* Bar Charts
-* Pie Chart
-* Map Visualization
-* Slicers
-* Interactive Cross-filtering
-* Custom Tooltips
+## Tools & Skills Demonstrated
+* **MySQL & MySQL Workbench:** Data cleaning, staging tables, self-joins, `CASE` aggregations, CTEs, and Window Functions (`ROW_NUMBER`, `DENSE_RANK`, rolling `SUM`).
+* **Power BI:** Data modeling, KPI cards, trend analysis, geographic mapping, interactive slicers, and report layout design.
+* **GitHub:** Structured project documentation and version control.
 
 ---
-
-## 📉 Business Questions Answered
-
-* Which companies had the highest layoffs globally?
-* Which industries were most affected by workforce reductions?
-* How did layoffs trend over time?
-* Which countries experienced the highest impact?
-* What proportion of companies had complete layoffs (100%)?
-* Which countries and industries received the highest funding before layoffs?
-
----
-
-## 🚀 Future Improvements
-
-* Perform forecasting analysis on layoff trends
-* Analyze layoffs by company funding stage
-* Integrate Python for deeper statistical analysis
-* Build predictive models using Machine Learning
-* Automate reporting using SQL procedures
-
----
-
-## 📚 Learning Outcomes
-
-This project helped strengthen my understanding of:
-
-* Real-world SQL data cleaning techniques
-* Handling missing and inconsistent data
-* Performing exploratory data analysis using SQL
-* Building interactive Power BI dashboards
-* Writing advanced SQL queries using CTEs and Window Functions
-* Translating raw data into business insights through data visualization
-* Developing an analytical mindset focused on business problem-solving
